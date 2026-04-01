@@ -1,0 +1,69 @@
+# Arquivo: pomodoro-api-test.http
+# Como usar:
+# 1) Salve como pomodoro-api-test.http no root do projeto.
+# 2) Abra no VSCode (com a extensão REST Client instalada).
+# 3) Clique em "Send Request" acima de cada requisição.
+# Observações:
+# - URLs para HTTPS: https://localhost:5001
+# - URLs para HTTP : http://localhost:5000
+# - Se usar HTTPS e o certificado de dev não for confiável, configure o VSCode para ignorar SSL (veja instruções abaixo).
+
+###
+### GET - listar ciclos (HTTPS)
+###
+GET https://localhost:5001/api/cycles
+Accept: application/json
+
+###
+### GET - listar ciclos (HTTP)
+###
+GET http://localhost:5000/api/cycles
+Accept: application/json
+
+###
+### POST - criar novo ciclo (HTTPS)
+###
+POST https://localhost:5001/api/cycles
+Content-Type: application/json
+
+{
+  "date": "2026-04-01T12:00:00Z",
+  "count": 1
+}
+
+###
+### POST - criar novo ciclo (HTTP)
+###
+POST http://localhost:5000/api/cycles
+Content-Type: application/json
+
+{
+  "date": "2026-04-01T12:00:00Z",
+  "count": 1
+}
+
+###
+### OPTIONS (preflight) - útil para checar CORS (HTTPS)
+###
+OPTIONS https://localhost:5001/api/cycles
+Access-Control-Request-Method: POST
+Origin: http://localhost:4200
+
+###
+### Curl equivalents (use no terminal se preferir)
+###
+# GET (HTTPS)
+curl -v https://localhost:5001/api/cycles
+
+# GET (HTTP)
+curl -v http://localhost:5000/api/cycles
+
+# POST (HTTPS)
+curl -v -X POST https://localhost:5001/api/cycles \
+  -H "Content-Type: application/json" \
+  -d '{"date":"2026-04-01T12:00:00Z","count":1}'
+
+# POST (HTTP)
+curl -v -X POST http://localhost:5000/api/cycles \
+  -H "Content-Type: application/json" \
+  -d '{"date":"2026-04-01T12:00:00Z","count":1}'

@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "qQ307im2lRKPhdRQB2ojxxbQIRYsFPwL9X3D2UPb6Eo=",
+  "Source": "PomodoroAPI",
+  "BasePath": "_content/PomodoroAPI",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
